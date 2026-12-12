@@ -1,0 +1,15 @@
+# Créditos (Pexels)
+- hero.jpg: https://www.pexels.com/photo/14133096/
+- loja.jpg: https://www.pexels.com/photo/33703638/
+- visita.jpg: https://www.pexels.com/photo/41340849/
+- classico.jpg: https://www.pexels.com/photo/38498287/
+- duplo.jpg: https://www.pexels.com/photo/13921498/
+- redvelvet.jpg: https://www.pexels.com/photo/14133144/
+- macadamia.jpg: https://www.pexels.com/photo/39632184/
+- trio.jpg: https://www.pexels.com/photo/31643923/
+- noisette.jpg: https://www.pexels.com/photo/4187558/
+- forno.jpg: https://www.pexels.com/photo/7322624/
+- maos.jpg: https://www.pexels.com/photo/19903575/
+- tabuleiro.jpg: https://www.pexels.com/photo/14839148/
+- caixa.jpg: https://www.pexels.com/photo/40864558/
+- pinca.jpg: https://www.pexels.com/photo/1546890/

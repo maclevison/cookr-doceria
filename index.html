@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookr · Doceria de cookies artesanais · Lisboa</title>
+<meta name="description" content="Cookr é uma doceria de cookies artesanais em Lisboa. Cookies feitos à mão todas as manhãs, caixas para oferecer e encomendas para eventos.">
+<meta name="theme-color" content="#fffdf9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero.jpg">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --bg:#fffdf9; --sand:#f3ebdf; --brown:#5a3412; --brown-2:#7a5233; --ink:#2e1c0e; --soft:#6d5a4a; --tan:#c9a47e; --line:#5a341226;
+  --serif:"Lora",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1); --pad:clamp(20px,3vw,40px); --hh:140px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+html{background:var(--bg);overflow-x:clip}
+body{font:300 17px/1.65 var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--brown);color:var(--bg)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--brown);line-height:1.12}
+p{text-wrap:pretty}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:999;background:var(--brown);color:var(--bg);padding:10px 16px}
+:focus-visible{outline:1px solid var(--brown);outline-offset:4px}
+.num{font-variant-numeric:lining-nums tabular-nums}
+.lab{font:400 12px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--brown-2)}
+
+/* reveal */
+html.js [data-rise]{opacity:0;transform:translateY(24px)}
+html.js [data-img]{clip-path:inset(12% 12% 12% 12%)}
+html.js [data-img] img{transform:scale(1.15)}
+
+/* links & buttons */
+.more{display:inline-flex;align-items:center;gap:14px;font:400 14px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--brown);padding-bottom:6px;border-bottom:1px solid var(--brown);position:relative}
+.more::after{content:"→";transition:transform .5s var(--ease)}
+.more:hover::after{transform:translateX(6px)}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 26px;border:1px solid var(--brown);background:var(--brown);color:var(--bg);font:400 13px var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:color .45s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--bg);transform:scaleX(0);transform-origin:right;transition:transform .55s var(--ease)}
+.btn:hover{color:var(--brown)}
+.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.btn>*{position:relative}
+.btn.line{background:none;color:var(--brown)}
+.btn.line::before{background:var(--brown)}
+.btn.line:hover{color:var(--bg)}
+.btn.white{border-color:#fff;background:none;color:#fff}
+.btn.white::before{background:#fff}
+.btn.white:hover{color:var(--brown)}
+.btn:disabled{opacity:.4;pointer-events:none}
+
+/* header */
+header.top{position:fixed;inset:0 0 auto;z-index:60;background:#fffdf9f2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:transform .6s var(--ease)}
+header.top.hide{transform:translateY(-58px)}
+.top-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px var(--pad) 10px}
+.top-l{font-size:14px;color:var(--soft)}
+.top-l b{font-weight:400;color:var(--brown)}
+.brand img{height:62px;width:auto;transition:transform .6s var(--ease)}
+.brand:hover img{transform:scale(1.04)}
+.top-r{justify-self:end;display:flex;gap:14px;align-items:center}
+.box-btn{position:relative;background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--brown)}
+.box-btn .n{min-width:22px;height:22px;border-radius:999px;background:var(--brown);color:var(--bg);display:grid;place-items:center;font-size:12px}
+.box-btn.bump .n{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.35)}}
+nav.main{margin:0 auto;width:min(830px,calc(100% - 2*var(--pad)));border-top:1px solid var(--brown)}
+nav.main ul{display:flex;justify-content:center;gap:clamp(18px,2.4vw,34px);list-style:none;padding:12px 0 14px}
+nav.main a{font-size:15px;color:var(--brown);position:relative}
+nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transition:transform .5s var(--ease)}
+nav.main a:hover::after,nav.main a.on::after{transform:scaleX(1)}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;color:var(--brown);font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+
+/* hero */
+.hero{position:relative;height:calc(100svh - var(--hh) - 16px);min-height:560px;margin-top:var(--hh);overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#2e1c0e00 50%,#2e1c0e8c)}
+.hero-in{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,6vh,60px);z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;color:#fff}
+.hero h1{color:#fff;font-size:clamp(40px,5.4vw,84px);line-height:1.04;max-width:13ch}
+.hero h1 em{font-style:italic}
+
+/* sections */
+.sec{padding:clamp(90px,11vw,160px) var(--pad)}
+.center{text-align:center;max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:26px}
+.center h2{font-size:clamp(34px,4vw,56px)}
+.center p{font-size:18px;color:var(--soft)}
+
+/* feature card on photo */
+.feat{position:relative;height:clamp(520px,70vw,760px);overflow:hidden}
+.feat>img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover}
+.card-o{position:absolute;right:12%;top:50%;translate:0 -50%;width:min(420px,calc(100% - 40px));background:var(--bg);padding:44px 38px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
+.card-o h2{font-size:38px}
+.card-o p{color:var(--soft);font-size:16px}
+
+/* cookies */
+.ck-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;margin-bottom:60px}
+.ck-head h2{font-size:clamp(34px,4vw,56px)}
+.ck-head p{color:var(--soft);max-width:52ch}
+.cookies{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,40px);max-width:1180px;margin:0 auto}
+.ck{display:flex;flex-direction:column;text-align:center}
+.ck .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--sand)}
+.ck .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.ck:hover .ph img{transform:scale(1.06)}
+.ck .tag{position:absolute;top:14px;left:14px;background:var(--bg);color:var(--brown);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:7px 12px}
+.ck .add{position:absolute;left:14px;right:14px;bottom:14px;height:48px;border:0;background:#fffdf9f0;color:var(--brown);font-size:13px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transform:translateY(130%);transition:transform .6s var(--ease),background .3s,color .3s}
+.ck:hover .add,.ck .add:focus-visible{transform:none}
+.ck .add:hover{background:var(--brown);color:var(--bg)}
+.ck .add.ok{background:var(--brown);color:var(--bg)}
+.ck h3{font-size:25px;margin:22px 0 6px}
+.ck p{font-size:15px;color:var(--soft);max-width:30ch;margin:0 auto}
+.ck .pr{margin-top:10px;color:var(--brown);font-size:16px}
+@media (hover:none){.ck .add{transform:none}}
+
+/* trio images */
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;align-items:center;max-width:1100px;margin:70px auto 0}
+.trio figure{overflow:hidden;aspect-ratio:4/5}
+.trio figure:nth-child(2){aspect-ratio:4/6}
+.trio img{width:100%;height:100%;object-fit:cover}
+
+/* boxes */
+.band{background:var(--sand)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center;max-width:1180px;margin:0 auto}
+.split h2{font-size:clamp(34px,3.8vw,52px);margin:16px 0 24px}
+.split p{color:var(--soft)}
+.sizes{list-style:none;margin:32px 0;border-top:1px solid var(--line)}
+.sizes li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.sizes b{font:400 22px var(--serif);color:var(--brown)}
+.sizes span{color:var(--soft);font-size:15px}
+.sizes .pr{font:400 20px var(--serif);color:var(--brown)}
+.split figure{overflow:hidden;aspect-ratio:4/5}
+.split figure img{width:100%;height:100%;object-fit:cover}
+
+/* visit */
+.hours{width:100%;border-collapse:collapse;margin:26px 0}
+.hours td{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.hours td:last-child{text-align:right;color:var(--soft)}
+.hours tr.today td{color:var(--brown);font-weight:400}
+.hours tr.today td:first-child::after{content:"Hoje";margin-left:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--brown);padding:3px 8px}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tan)}
+.st.on::before{background:#3f8a4b;box-shadow:0 0 0 0 #3f8a4b;animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #3f8a4b00}}
+.addr{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px;font-size:16px}
+.addr .lab{display:block;margin-bottom:6px}
+
+/* instagram */
+.ig-head{text-align:center;margin-bottom:40px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ig-head img{height:70px;width:auto}
+.ig-head h2{font-size:clamp(30px,3.4vw,46px)}
+.ig{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.ig a{position:relative;aspect-ratio:4/5;overflow:hidden;display:block}
+.ig img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ig a::after{content:"Ver no Instagram";position:absolute;inset:0;display:grid;place-items:center;background:#5a3412b3;color:#fff;font-size:13px;letter-spacing:.18em;text-transform:uppercase;opacity:0;transition:opacity .5s var(--ease)}
+.ig a:hover::after{opacity:1}
+.ig a:hover img{transform:scale(1.06)}
+
+/* footer */
+footer{background:var(--brown);color:#f3ebdf;padding:80px var(--pad) 26px}
+.f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.4fr;gap:40px;max-width:1240px;margin:0 auto;padding-bottom:60px}
+footer h4{font:400 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#e8d3b6;margin-bottom:16px}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+footer ul a:hover{color:#fff}
+.f-logo{display:inline-block;background:var(--bg);padding:16px 22px}
+.f-logo img{height:80px;width:auto}
+.news{display:flex;border-bottom:1px solid #f3ebdf66}
+.news input{flex:1;background:none;border:0;padding:12px 0;outline:none;color:#fff}
+.news input::placeholder{color:#f3ebdfb3}
+.news button{background:none;border:0;color:#fff;cursor:pointer;letter-spacing:.16em;text-transform:uppercase;font-size:12px}
+.f-bot{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #f3ebdf33;padding-top:20px;font-size:13px;color:#f3ebdfb3}
+
+/* box bar + sheet */
+.bar{position:fixed;left:50%;bottom:18px;z-index:70;translate:-50% 0;width:min(620px,calc(100% - 24px));background:var(--brown);color:var(--bg);display:flex;align-items:center;gap:18px;padding:12px 12px 12px 22px;box-shadow:0 20px 40px -18px #2e1c0e99;transform:translateY(160%);transition:transform .7s var(--ease)}
+.bar.on{transform:none}
+.slots{display:flex;gap:6px}
+.slot{width:26px;height:26px;border-radius:50%;border:1px dashed #f3ebdf88;overflow:hidden;flex:none}
+.slot img{width:100%;height:100%;object-fit:cover;animation:drop .5s var(--ease)}
+@keyframes drop{from{transform:scale(0)}}
+.bar-t{flex:1;font-size:14px;line-height:1.3}
+.bar-t b{display:block;font:400 18px var(--serif)}
+.bar .btn{background:var(--bg);color:var(--brown);border-color:var(--bg);height:44px;padding:0 18px}
+.bar .btn::before{background:var(--tan)}
+.sh-bg{position:fixed;inset:0;z-index:80;background:#2e1c0e80;backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .5s}
+.sheet{position:fixed;top:0;right:0;bottom:0;z-index:81;width:min(480px,100%);background:var(--bg);padding:28px clamp(22px,3vw,40px);overflow-y:auto;transform:translateX(100%);transition:transform .8s var(--ease);visibility:hidden}
+.sh-open .sh-bg{opacity:1;pointer-events:auto}
+.sh-open .sheet{transform:none;visibility:visible}
+.sh-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;color:var(--brown);transition:transform .5s var(--ease)}
+.x:hover{transform:rotate(90deg)}
+.sheet h2{font-size:40px;margin-bottom:8px}
+.sheet .intro{color:var(--soft);margin-bottom:24px;font-size:15px}
+.items{list-style:none;border-top:1px solid var(--line);margin-bottom:26px}
+.items li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.items img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.items span{flex:1}
+.items button{background:none;border:1px solid var(--line);width:30px;height:30px;border-radius:50%;cursor:pointer;color:var(--brown)}
+.f{margin-bottom:22px}
+.f>label,.f>.lab{display:block;margin-bottom:10px}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.day{border:1px solid var(--line);background:none;padding:10px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:background .3s,color .3s,border-color .3s}
+.day small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.day b{font:400 20px var(--serif);color:var(--brown)}
+.day:hover{border-color:var(--brown)}
+.day[aria-pressed=true]{background:var(--brown);border-color:var(--brown)}
+.day[aria-pressed=true] small,.day[aria-pressed=true] b{color:var(--bg)}
+.inp{width:100%;border:0;border-bottom:1px solid #5a341255;background:none;padding:8px 0 10px;font-size:17px;outline:none;border-radius:0;transition:border-color .3s}
+.inp:focus{border-color:var(--brown)}
+.f.bad .inp{border-color:#a0341a}
+.err{display:none;font-size:12px;color:#a0341a;margin-top:6px}
+.f.bad .err{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:18px 0;margin-top:6px}
+.sum b{font:400 30px var(--serif);color:var(--brown)}
+.sheet .btn{width:100%}
+.ok{display:none;padding-top:30px}
+.sent .ok{display:block}.sent .body{display:none}
+.ok p{color:var(--soft);margin:12px 0 28px}
+.toast{position:fixed;top:156px;left:50%;z-index:90;translate:-50% 0;background:var(--brown);color:var(--bg);padding:12px 20px;font-size:14px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .5s var(--ease),opacity .5s,visibility 0s .5s}
+.toast.on{transform:none;opacity:1;visibility:visible;transition:transform .5s var(--ease),opacity .5s}
+
+@media (max-width:1024px){
+  :root{--hh:96px}
+  nav.main{display:none}
+  .top-l{display:none}
+  .top-row{grid-template-columns:auto 1fr auto;padding-block:16px}
+  .brand{justify-self:center}
+  .menu-btn{display:block}
+  .brand img{height:56px}
+  .split,.cookies{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr}
+  .ig{grid-template-columns:repeat(3,1fr)}.ig a:nth-child(n+4){display:none}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .card-o{right:auto;left:50%;translate:-50% -50%}
+}
+@media (max-width:640px){
+  .cookies,.trio{grid-template-columns:1fr}
+  .trio figure,.trio figure:nth-child(2){aspect-ratio:4/3}
+  .hero-in{flex-direction:column;align-items:flex-start}
+  .ig{grid-template-columns:1fr 1fr}.ig a:nth-child(n+3){display:none}
+  .f-grid,.addr,.two{grid-template-columns:1fr}
+  .days{grid-template-columns:repeat(3,1fr)}
+  .box-btn .lbl,.top-r>.btn{display:none}
+  .slot{width:20px;height:20px}
+  .bar{gap:12px;padding-left:14px}
+}
+.drawer{position:fixed;inset:0;z-index:75;background:var(--bg);padding:120px var(--pad) 40px;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .8s var(--ease),visibility 0s .8s}
+.drawer.open{clip-path:inset(0);visibility:visible;transition:clip-path .8s var(--ease)}
+.drawer ul{list-style:none}
+.drawer a{display:block;font:400 40px/1.3 var(--serif);color:var(--brown);border-bottom:1px solid var(--line);padding:8px 0}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html.js [data-rise]{opacity:1;transform:none}
+  html.js [data-img]{clip-path:none}
+  html.js [data-img] img{transform:none}
+}
+</style>
+<!-- ponytail: CDN pins; bundle via npm for production -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+
+<header class="top">
+  <div class="top-row">
+    <span class="top-l"><span class="st" id="st-top">—</span></span>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
+    <a class="brand" href="#" aria-label="Cookr, início"><img src="assets/img/cookr-logo.png" alt="Cookr, doceria de cookies artesanais" width="877" height="486"></a>
+    <div class="top-r">
+      <button class="box-btn" type="button" data-open-sheet aria-label="Ver a minha caixa"><span class="lbl">A minha caixa</span><span class="n num" id="n">0</span></button>
+      <a class="btn" href="#cookies">Encomendar</a>
+    </div>
+  </div>
+  <nav class="main" aria-label="Principal"><ul>
+    <li><a href="#cookies">Cookies</a></li><li><a href="#casa">A casa</a></li><li><a href="#caixas">Caixas e eventos</a></li><li><a href="#visitar">Visitar</a></li><li><a href="#instagram">Instagram</a></li>
+  </ul></nav>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true"><ul><li><a href="#cookies">Cookies</a></li><li><a href="#casa">A casa</a></li><li><a href="#caixas">Caixas e eventos</a></li><li><a href="#visitar">Visitar</a></li></ul></div>
+
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+  <img src="assets/img/hero.jpg" alt="Cookies de pepitas de chocolate partidos ao meio, com o chocolate a derreter" fetchpriority="high">
+  <div class="hero-in">
+    <h1 id="h1" data-rise>Cookies feitos à mão, <em>todas as manhãs</em></h1>
+    <a class="btn white" href="#cookies" data-rise><span>Montar uma caixa</span></a>
+  </div>
+</section>
+
+<section class="sec" id="casa" aria-labelledby="in-h">
+  <div class="center">
+    <span class="lab" data-rise>Doceria · Lisboa</span>
+    <h2 id="in-h" data-rise>Uma pequena casa de cookies na Rua de São Bento</h2>
+    <p data-rise>Manteiga dos Açores, chocolate a 70% e massa que descansa 48 horas antes de ir ao forno. Fazemos poucos, todos os dias, e quando acabam, acabam.</p>
+    <a class="more" href="#visitar" data-rise>Visitar a loja</a>
+  </div>
+</section>
+
+<section class="feat" aria-labelledby="f-h">
+  <img src="assets/img/loja.jpg" alt="Balcão da loja com vitrine e luz natural" loading="lazy" data-par>
+  <div class="card-o" data-rise>
+    <h2 id="f-h">A loja</h2>
+    <p>Um balcão, uma vitrine e o forno à vista. Venha buscar um cookie ainda morno, um café e cinco minutos de pausa.</p>
+    <a class="more" href="#visitar">Saber mais</a>
+  </div>
+</section>
+
+<section class="sec" id="cookies" aria-labelledby="ck-h">
+  <div class="ck-head">
+    <span class="lab" data-rise>A vitrine</span>
+    <h2 id="ck-h" data-rise>Os cookies</h2>
+    <p data-rise>Escolha seis e montamos a sua caixa. Cada cookie tem cerca de 120 g e sai do forno na manhã do levantamento.</p>
+  </div>
+  <div class="cookies">
+    <article class="ck" data-rise><div class="ph"><img src="assets/img/classico.jpg" alt="Cookie clássico de pepitas de chocolate" loading="lazy"><button class="add" data-add="Clássico" data-img="assets/img/classico.jpg">Juntar à caixa</button></div><h3>Clássico</h3><p>Pepitas de chocolate negro e flor de sal.</p><span class="pr num">3,20 €</span></article>
+    <article class="ck" data-rise><div class="ph"><img src="assets/img/duplo.jpg" alt="Cookie de chocolate duplo ao lado de um copo de leite" loading="lazy"><span class="tag">Mais pedido</span><button class="add" data-add="Duplo chocolate" data-img="assets/img/duplo.jpg">Juntar à caixa</button></div><h3>Duplo chocolate</h3><p>Massa de cacau e pedaços de chocolate a 70%.</p><span class="pr num">3,50 €</span></article>
+    <article class="ck" data-rise><div class="ph"><img src="assets/img/redvelvet.jpg" alt="Cookies red velvet com chocolate branco" loading="lazy"><button class="add" data-add="Red velvet" data-img="assets/img/redvelvet.jpg">Juntar à caixa</button></div><h3>Red velvet</h3><p>Cacau suave, beterraba e gotas de chocolate branco.</p><span class="pr num">3,50 €</span></article>
+    <article class="ck" data-rise><div class="ph"><img src="assets/img/macadamia.jpg" alt="Cookies de chocolate branco e macadâmia a arrefecer" loading="lazy"><button class="add" data-add="Branco e macadâmia" data-img="assets/img/macadamia.jpg">Juntar à caixa</button></div><h3>Branco e macadâmia</h3><p>Chocolate branco caramelizado e macadâmia tostada.</p><span class="pr num">3,60 €</span></article>
+    <article class="ck" data-rise><div class="ph"><img src="assets/img/trio.jpg" alt="Pilha de cookies recheados de vários sabores" loading="lazy"><span class="tag">Sexta e sábado</span><button class="add" data-add="Recheado" data-img="assets/img/trio.jpg">Juntar à caixa</button></div><h3>Recheado</h3><p>Coração de creme de avelã ou doce de leite.</p><span class="pr num">3,90 €</span></article>
+    <article class="ck" data-rise><div class="ph"><img src="assets/img/noisette.jpg" alt="Cookies dourados num prato de cerâmica" loading="lazy"><button class="add" data-add="Manteiga noisette" data-img="assets/img/noisette.jpg">Juntar à caixa</button></div><h3>Manteiga noisette</h3><p>Manteiga tostada, açúcar mascavado e chocolate de leite.</p><span class="pr num">3,40 €</span></article>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t-h" style="padding-top:0">
+  <div class="center">
+    <span class="lab" data-rise>O forno</span>
+    <h2 id="t-h" data-rise>Feito devagar, servido morno</h2>
+    <p data-rise>A massa é feita à tarde, descansa duas noites no frio e vai ao forno às sete da manhã. Às nove, a vitrine está cheia.</p>
+  </div>
+  <div class="trio">
+    <figure data-img><img src="assets/img/forno.jpg" alt="Tabuleiro a sair do forno" loading="lazy"></figure>
+    <figure data-img><img src="assets/img/maos.jpg" alt="Mãos a dar forma às bolas de massa" loading="lazy"></figure>
+    <figure data-img><img src="assets/img/tabuleiro.jpg" alt="Tabuleiro de cookies acabados de cozer" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="sec band" id="caixas" aria-labelledby="cx-h">
+  <div class="split">
+    <div>
+      <span class="lab" data-rise>Caixas e eventos</span>
+      <h2 id="cx-h" data-rise>Para oferecer, ou não</h2>
+      <p data-rise>Caixas de cartão reciclado, fechadas com fita e um cartão escrito à mão. Para empresas, casamentos e aniversários, fazemos caixas personalizadas a partir de 24 unidades.</p>
+      <ul class="sizes" data-rise>
+        <li><div><b>Caixa de 4</b><br><span>Para dois, ou para um</span></div><span class="pr num">13 €</span></li>
+        <li><div><b>Caixa de 6</b><br><span>A mais oferecida</span></div><span class="pr num">19 €</span></li>
+        <li><div><b>Caixa de 12</b><br><span>Para a mesa toda</span></div><span class="pr num">36 €</span></li>
+      </ul>
+      <div data-rise style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="#cookies"><span>Montar caixa</span></a><a class="btn line" href="mailto:eventos@cookr.example"><span>Pedir orçamento</span></a></div>
+    </div>
+    <figure data-img><img src="assets/img/caixa.jpg" alt="Caixa branca aberta com dois cookies" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="sec" id="visitar" aria-labelledby="v-h">
+  <div class="split">
+    <figure data-img><img src="assets/img/visita.jpg" alt="Interior acolhedor da loja com prateleiras e luz quente" loading="lazy"></figure>
+    <div>
+      <span class="lab" data-rise>Visitar</span>
+      <h2 id="v-h" data-rise>Rua de São Bento, Lisboa</h2>
+      <span class="st" id="st" data-rise>—</span>
+      <table class="hours" id="hours" data-rise>
+        <tr data-d="1"><td>Segunda</td><td>Fechado</td></tr>
+        <tr data-d="2"><td>Terça</td><td>9h – 19h</td></tr>
+        <tr data-d="3"><td>Quarta</td><td>9h – 19h</td></tr>
+        <tr data-d="4"><td>Quinta</td><td>9h – 19h</td></tr>
+        <tr data-d="5"><td>Sexta</td><td>9h – 20h</td></tr>
+        <tr data-d="6"><td>Sábado</td><td>10h – 20h</td></tr>
+        <tr data-d="0"><td>Domingo</td><td>10h – 16h</td></tr>
+      </table>
+      <div class="addr" data-rise>
+        <div><span class="lab">Morada</span>Rua de São Bento<br>1200 Lisboa</div>
+        <div><span class="lab">Contacto</span><a href="mailto:ola@cookr.example">ola@cookr.example</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="instagram" aria-labelledby="ig-h" style="padding-top:0">
+  <div class="ig-head">
+    <img src="assets/img/cookr-logo.png" alt="" width="877" height="486" loading="lazy" data-rise>
+    <h2 id="ig-h" data-rise>Siga-nos no Instagram</h2>
+  </div>
+  <div class="ig">
+    <a href="#" data-img><img src="assets/img/pinca.jpg" alt="Cookies alinhados num tabuleiro de madeira" loading="lazy"></a>
+    <a href="#" data-img><img src="assets/img/duplo.jpg" alt="Cookie de chocolate e copo de leite" loading="lazy"></a>
+    <a href="#" data-img><img src="assets/img/redvelvet.jpg" alt="Cookies red velvet" loading="lazy"></a>
+    <a href="#" data-img><img src="assets/img/trio.jpg" alt="Pilha de cookies recheados" loading="lazy"></a>
+    <a href="#" data-img><img src="assets/img/noisette.jpg" alt="Cookies num prato" loading="lazy"></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="f-grid">
+    <div><a class="f-logo" href="#" aria-label="Cookr, voltar ao início"><img src="assets/img/cookr-logo.png" alt="Cookr" width="877" height="486" loading="lazy"></a></div>
+    <div><h4>Explorar</h4><ul><li><a href="#cookies">Cookies</a></li><li><a href="#caixas">Caixas e eventos</a></li><li><a href="#visitar">Visitar</a></li></ul></div>
+    <div><h4>Contacto</h4><ul><li><a href="mailto:ola@cookr.example">ola@cookr.example</a></li><li><a href="#">Instagram</a></li><li>Rua de São Bento, Lisboa</li></ul></div>
+    <div><h4>Cookie da semana</h4><p style="font-size:15px;margin-bottom:14px;color:#f3ebdfcc">Um e-mail por semana com o sabor novo, antes de chegar à vitrine.</p><form class="news" id="news" novalidate><label for="nm" class="skip">E-mail</label><input id="nm" type="email" placeholder="O seu e-mail" required><button type="submit">Subscrever</button></form></div>
+  </div>
+  <div class="f-bot"><span>© 2026 Cookr. Doceria fictícia, projecto de demonstração.</span><span>Fotografias: Pexels (CREDITS.md)</span></div>
+</footer>
+
+<div class="bar" id="bar" aria-live="polite">
+  <div class="slots" id="slots"></div>
+  <div class="bar-t"><b id="bar-t">1 de 6</b><span id="bar-s">Escolha mais 5</span></div>
+  <button class="btn" type="button" data-open-sheet><span>Ver caixa</span></button>
+</div>
+
+<div class="sh-bg" data-close></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-h" aria-hidden="true">
+  <div class="sh-top"><span class="lab">Encomenda</span><button class="x" type="button" data-close aria-label="Fechar">✕</button></div>
+  <form id="order" novalidate>
+    <div class="body">
+      <h2 id="sh-h">A sua caixa</h2>
+      <p class="intro">Levantamento na loja. Os cookies saem do forno na manhã do dia escolhido.</p>
+      <ul class="items" id="items"></ul>
+      <div class="f"><span class="lab" id="d-l">Dia de levantamento</span><div class="days" id="days" role="group" aria-labelledby="d-l"></div></div>
+      <div class="two">
+        <div class="f"><label class="lab" for="o-name">Nome</label><input class="inp" id="o-name" autocomplete="name" required><p class="err">Diga-nos o seu nome.</p></div>
+        <div class="f"><label class="lab" for="o-tel">Telemóvel</label><input class="inp" id="o-tel" type="tel" inputmode="tel" autocomplete="tel" required minlength="9"><p class="err">Precisamos de um número.</p></div>
+      </div>
+      <div class="sum"><span id="sum-l">Caixa de 6</span><b class="num" id="sum">0,00 €</b></div>
+      <button class="btn" type="submit" id="go"><span>Confirmar encomenda</span></button>
+    </div>
+    <div class="ok" role="status" aria-live="polite"><span class="lab">Encomenda feita</span><h2 style="margin-top:12px">Obrigado</h2><p id="ok-msg"></p><button class="btn line" type="button" data-close><span>Fechar</span></button></div>
+  </form>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const eur = v => v.toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+
+/* open status + today */
+(() => {
+  const H = { 0: [10, 16], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 20], 6: [10, 20] }, n = new Date(), d = n.getDay(), h = n.getHours() + n.getMinutes() / 60, t = H[d];
+  const on = t && h >= t[0] && h < t[1], txt = on ? `Aberto agora · até às ${t[1]}h` : 'Fechado agora';
+  ['st', 'st-top'].forEach(id => { const e = document.getElementById(id); e.textContent = txt; e.classList.toggle('on', !!on); });
+  document.querySelector(`#hours tr[data-d="${d}"]`)?.classList.add('today');
+})();
+
+/* box builder: 6 slots, price per cookie */
+(() => {
+  const MAX = 6, PRICE = { 'Clássico': 3.2, 'Duplo chocolate': 3.5, 'Red velvet': 3.5, 'Branco e macadâmia': 3.6, 'Recheado': 3.9, 'Manteiga noisette': 3.4 };
+  const box = [], root = document.documentElement, bar = document.getElementById('bar'), sheet = document.getElementById('sheet'), f = document.getElementById('order'), toast = document.getElementById('toast');
+  let day = null, last, tt;
+  const say = m => { toast.textContent = m; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1800); };
+  const loose = () => box.reduce((s, c) => s + PRICE[c.k], 0), total = () => box.length === MAX ? 19 : loose();
+  const render = () => {
+    document.getElementById('n').textContent = box.length;
+    document.getElementById('slots').innerHTML = Array.from({ length: MAX }, (_, i) => `<span class="slot">${box[i] ? `<img src="${box[i].img}" alt="">` : ''}</span>`).join('');
+    document.getElementById('bar-t').textContent = `${box.length} de ${MAX}`;
+    document.getElementById('bar-s').textContent = box.length < MAX ? `Escolha mais ${MAX - box.length}` : 'Caixa completa';
+    bar.classList.toggle('on', box.length > 0 && !root.classList.contains('sh-open'));
+    document.getElementById('items').innerHTML = box.map((c, i) => `<li><img src="${c.img}" alt=""><span>${c.k}</span><span class="num" style="flex:none">${eur(PRICE[c.k])}</span><button type="button" data-rm="${i}" aria-label="Tirar ${c.k}">−</button></li>`).join('') || '<li><span style="color:var(--soft)">A caixa está vazia. Escolha os seus cookies na vitrine.</span></li>';
+    document.getElementById('sum').textContent = eur(total());
+    document.getElementById('sum-l').textContent = box.length === MAX ? `Caixa de 6 · poupa ${eur(loose() - 19)}` : `${box.length} de ${MAX} cookies`;
+    document.getElementById('go').disabled = box.length !== MAX;
+    document.getElementById('go').firstElementChild.textContent = box.length === MAX ? 'Confirmar encomenda' : `Faltam ${MAX - box.length} cookies`;
+  };
+  document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
+    if (box.length >= MAX) return say('A caixa já tem 6 cookies.');
+    box.push({ k: b.dataset.add, img: b.dataset.img }); render();
+    const n = document.querySelector('.box-btn'); n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump');
+    b.classList.add('ok'); b.textContent = '✓ Na caixa'; setTimeout(() => { b.classList.remove('ok'); b.textContent = 'Juntar à caixa'; }, 1200);
+    say(box.length === MAX ? 'Caixa completa' : `${b.dataset.add} na caixa`);
+  }));
+  document.getElementById('items').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { box.splice(+b.dataset.rm, 1); render(); } });
+
+  const days = document.getElementById('days'), wd = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  for (let i = 1, c = 0; c < 6; i++) {
+    const dt = new Date(); dt.setDate(dt.getDate() + i); if (dt.getDay() === 1) continue; c++;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'day'; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = `<small>${wd[dt.getDay()]}</small><b>${dt.getDate()}</b>`; b.setAttribute('aria-label', dt.toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' }));
+    b.onclick = () => { day = dt; days.querySelectorAll('.day').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+    days.append(b);
+  }
+  const open = () => { last = document.activeElement; root.classList.add('sh-open'); sheet.setAttribute('aria-hidden', 'false'); render(); window.__lenis?.stop(); setTimeout(() => sheet.querySelector('.x').focus(), 60); };
+  const close = () => { root.classList.remove('sh-open'); sheet.setAttribute('aria-hidden', 'true'); window.__lenis?.start(); render(); last?.focus();
+    if (f.classList.contains('sent')) setTimeout(() => { f.classList.remove('sent'); f.reset(); box.length = 0; day = null; days.querySelectorAll('.day').forEach(x => x.setAttribute('aria-pressed', 'false')); render(); }, 700); };
+  document.querySelectorAll('[data-open-sheet]').forEach(b => b.onclick = open);
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', close));
+  addEventListener('keydown', e => {
+    if (!root.classList.contains('sh-open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') { const els = [...sheet.querySelectorAll('button:not(:disabled),input')].filter(x => x.offsetParent), [a, z] = [els[0], els.at(-1)];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+  });
+  const chk = el => { const ok = el.checkValidity(); el.closest('.f').classList.toggle('bad', !ok); return ok; };
+  ['o-name', 'o-tel'].forEach(id => document.getElementById(id).addEventListener('blur', e => chk(e.target)));
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!day) return say('Escolha o dia de levantamento.');
+    const bad = ['o-name', 'o-tel'].map(id => document.getElementById(id)).filter(el => !chk(el)); if (bad.length) return bad[0].focus();
+    // ponytail: no backend; wire to the ordering system before launch
+    document.getElementById('ok-msg').textContent = `${document.getElementById('o-name').value.trim().split(' ')[0]}, a sua caixa de 6 (${eur(total())}) fica pronta ${day.toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' })}, a partir das 10h. Enviamos uma mensagem quando sair do forno.`;
+    f.classList.add('sent');
+  });
+  document.getElementById('news').addEventListener('submit', e => { e.preventDefault(); const i = e.target.querySelector('input'); if (!i.checkValidity()) return i.focus(); e.target.outerHTML = '<p style="padding:12px 0">Obrigado. Até sexta.</p>'; });
+  render();
+})();
+
+/* drawer */
+(() => {
+  const b = document.querySelector('.menu-btn'), d = document.getElementById('drawer');
+  const set = o => { d.classList.toggle('open', o); b.setAttribute('aria-expanded', o); d.setAttribute('aria-hidden', !o); b.textContent = o ? 'Fechar' : 'Menu'; };
+  b.onclick = () => set(!d.classList.contains('open'));
+  d.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+})();
+
+/* motion */
+addEventListener('DOMContentLoaded', () => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap) {
+    document.querySelectorAll('[data-rise]').forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; });
+    document.querySelectorAll('[data-img]').forEach(e => { e.style.clipPath = 'none'; const i = e.querySelector('img'); if (i) i.style.transform = 'none'; });
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+  const lenis = window.Lenis ? new Lenis({ lerp: .09, anchors: { offset: -150 } }) : null;
+  window.__lenis = lenis;
+  if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+
+  gsap.from('.hero img', { scale: 1.15, duration: 2.6, ease: 'expo.out' });
+  gsap.to('.hero img', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  ScrollTrigger.batch('[data-rise]', { start: 'top 90%', once: true, onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: .08 }) });
+  document.querySelectorAll('[data-img]').forEach(f => gsap.timeline({ scrollTrigger: { trigger: f, start: 'top 88%', once: true } })
+    .to(f, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' })
+    .to(f.querySelector('img'), { scale: 1, duration: 1.8, ease: 'expo.out' }, 0));
+  document.querySelectorAll('[data-par]').forEach(img => gsap.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  gsap.from('.trio figure:nth-child(2)', { y: 80, ease: 'none', scrollTrigger: { trigger: '.trio', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  const hdr = document.querySelector('header.top'), links = [...document.querySelectorAll('nav.main a')]; let ly = 0;
+  addEventListener('scroll', () => { const y = scrollY; hdr.classList.toggle('hide', y > ly && y > 400 && innerWidth > 1024); ly = y; }, { passive: true });
+  links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); s && ScrollTrigger.create({ trigger: s, start: 'top 50%', end: 'bottom 50%', onToggle: e => a.classList.toggle('on', e.isActive) }); });
+  addEventListener('load', () => ScrollTrigger.refresh());
+});
+</script>
+</body>
+</html>
