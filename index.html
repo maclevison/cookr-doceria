@@ -142,6 +142,16 @@ nav.main a:hover::after,nav.main a.on::after{transform:scaleX(1)}
 .sizes li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
 .sizes b{font:400 22px var(--serif);color:var(--brown)}
 .sizes span{color:var(--soft);font-size:15px}
+.sizes b a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease)}
+.sizes b a:hover{background-size:100% 1px}
+.size-pick{display:inline-flex;border:1px solid var(--brown)}
+.size-pick button{border:0;background:none;padding:12px 18px;cursor:pointer;color:var(--brown);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:background .3s,color .3s}
+.size-pick button+button{border-left:1px solid var(--brown)}
+.size-pick small{font-size:12px;color:var(--soft);transition:color .3s}
+.size-pick button:hover{background:var(--sand)}
+.size-pick button[aria-pressed=true]{background:var(--brown);color:var(--bg)}
+.size-pick button[aria-pressed=true] small{color:#f3ebdfcc}
+.sheet .size-pick{display:flex}.sheet .size-pick button{flex:1}
 .sizes .pr{font:400 20px var(--serif);color:var(--brown)}
 .split figure{overflow:hidden;aspect-ratio:4/5}
 .split figure img{width:100%;height:100%;object-fit:cover}
@@ -187,6 +197,9 @@ footer ul a:hover{color:#fff}
 /* box bar + sheet */
 .bar{position:fixed;left:50%;bottom:18px;z-index:70;translate:-50% 0;width:min(620px,calc(100% - 24px));background:var(--brown);color:var(--bg);display:flex;align-items:center;gap:18px;padding:12px 12px 12px 22px;box-shadow:0 20px 40px -18px #2e1c0e99;transform:translateY(160%);transition:transform .7s var(--ease)}
 .bar.on{transform:none}
+.bar-t b,.bar .btn{white-space:nowrap}
+.bar[data-size="12"]{width:min(700px,calc(100% - 24px))}
+.bar[data-size="12"] .slots{gap:4px}.bar[data-size="12"] .slot{width:20px;height:20px}
 .slots{display:flex;gap:6px}
 .slot{width:26px;height:26px;border-radius:50%;border:1px dashed #f3ebdf88;overflow:hidden;flex:none}
 .slot img{width:100%;height:100%;object-fit:cover;animation:drop .5s var(--ease)}
@@ -257,6 +270,8 @@ footer ul a:hover{color:#fff}
   .box-btn .lbl,.top-r>.btn{display:none}
   .slot{width:18px;height:18px}.slots{gap:4px}
   .bar-t span{display:none}
+  .bar[data-size="12"] .slots{display:none}
+  .size-pick button{padding:10px 12px;font-size:13px}
   .bar-t b,.bar .btn{white-space:nowrap}
   .bar .btn{padding:0 14px;letter-spacing:.12em}
   .bar{gap:12px;padding-left:14px}
@@ -327,7 +342,8 @@ footer ul a:hover{color:#fff}
   <div class="ck-head">
     <span class="lab" data-rise>A vitrine</span>
     <h2 id="ck-h" data-rise>Os cookies</h2>
-    <p data-rise>Escolha seis e montamos a sua caixa. Cada cookie tem cerca de 120 g e sai do forno na manhã do levantamento.</p>
+    <p data-rise>Escolha o tamanho, junte os sabores e montamos a sua caixa. Cada cookie tem cerca de 120 g e sai do forno na manhã do levantamento.</p>
+    <div data-rise><div class="size-pick" role="group" aria-label="Tamanho da caixa"><button type="button" data-size="4">Caixa de 4 <small class="num">13 €</small></button><button type="button" data-size="6">Caixa de 6 <small class="num">19 €</small></button><button type="button" data-size="12">Caixa de 12 <small class="num">36 €</small></button></div></div>
   </div>
   <div class="cookies">
     <article class="ck" data-rise><div class="ph"><img src="assets/img/classico.jpg" alt="Cookie clássico de pepitas de chocolate" loading="lazy"><button class="add" data-add="Clássico" data-img="assets/img/classico.jpg">Juntar à caixa</button></div><h3>Clássico</h3><p>Pepitas de chocolate negro e flor de sal.</p><span class="pr num">3,20 €</span></article>
@@ -359,11 +375,11 @@ footer ul a:hover{color:#fff}
       <h2 id="cx-h" data-rise>Para oferecer, ou não</h2>
       <p data-rise>Caixas de cartão reciclado, fechadas com fita e um cartão escrito à mão. Para empresas, casamentos e aniversários, fazemos caixas personalizadas a partir de 24 unidades.</p>
       <ul class="sizes" data-rise>
-        <li><div><b>Caixa de 4</b><br><span>Para dois, ou para um</span></div><span class="pr num">13 €</span></li>
-        <li><div><b>Caixa de 6</b><br><span>A mais oferecida</span></div><span class="pr num">19 €</span></li>
-        <li><div><b>Caixa de 12</b><br><span>Para a mesa toda</span></div><span class="pr num">36 €</span></li>
+        <li><div><b><a href="#cookies" data-size="4">Caixa de 4</a></b><br><span>Para dois, ou para um</span></div><span class="pr num">13 €</span></li>
+        <li><div><b><a href="#cookies" data-size="6">Caixa de 6</a></b><br><span>A mais oferecida</span></div><span class="pr num">19 €</span></li>
+        <li><div><b><a href="#cookies" data-size="12">Caixa de 12</a></b><br><span>Para a mesa toda</span></div><span class="pr num">36 €</span></li>
       </ul>
-      <div data-rise style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="#cookies"><span>Montar caixa</span></a><a class="btn line" href="mailto:eventos@cookr.example"><span>Pedir orçamento</span></a></div>
+      <div data-rise style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="#cookies" data-size="6"><span>Montar caixa</span></a><a class="btn line" href="mailto:eventos@cookr.example"><span>Pedir orçamento</span></a></div>
     </div>
     <figure data-img><img src="assets/img/caixa.jpg" alt="Caixa branca aberta com dois cookies" loading="lazy"></figure>
   </div>
@@ -431,6 +447,7 @@ footer ul a:hover{color:#fff}
     <div class="body">
       <h2 id="sh-h">A sua caixa</h2>
       <p class="intro">Levantamento na loja. Os cookies saem do forno na manhã do dia escolhido.</p>
+      <div class="f"><span class="lab">Tamanho</span><div class="size-pick" role="group" aria-label="Tamanho da caixa"><button type="button" data-size="4">Caixa de 4 <small class="num">13 €</small></button><button type="button" data-size="6">Caixa de 6 <small class="num">19 €</small></button><button type="button" data-size="12">Caixa de 12 <small class="num">36 €</small></button></div></div>
       <ul class="items" id="items"></ul>
       <div class="f"><span class="lab" id="d-l">Dia de levantamento</span><div class="days" id="days" role="group" aria-labelledby="d-l"></div></div>
       <div class="two">
@@ -461,11 +478,11 @@ new ResizeObserver(([e]) => document.documentElement.style.setProperty('--hh', e
 
 /* box builder: 6 slots, price per cookie */
 (() => {
-  const MAX = 6, PRICE = { 'Clássico': 3.2, 'Duplo chocolate': 3.5, 'Red velvet': 3.5, 'Branco e macadâmia': 3.6, 'Recheado': 3.9, 'Manteiga noisette': 3.4 };
+  const SIZE = { 4: 13, 6: 19, 12: 36 }; let MAX = 6; const PRICE = { 'Clássico': 3.2, 'Duplo chocolate': 3.5, 'Red velvet': 3.5, 'Branco e macadâmia': 3.6, 'Recheado': 3.9, 'Manteiga noisette': 3.4 };
   const box = [], root = document.documentElement, bar = document.getElementById('bar'), sheet = document.getElementById('sheet'), f = document.getElementById('order'), toast = document.getElementById('toast');
   let day = null, last, tt;
   const say = m => { toast.textContent = m; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1800); };
-  const loose = () => box.reduce((s, c) => s + PRICE[c.k], 0), total = () => box.length === MAX ? 19 : loose();
+  const loose = () => box.reduce((s, c) => s + PRICE[c.k], 0), total = () => box.length === MAX ? SIZE[MAX] : loose();
   const render = () => {
     document.getElementById('n').textContent = box.length;
     cards?.forEach(({ k, el }) => { const n = box.filter(c => c.k === k).length, c = el.querySelector('.cnt'), had = c.textContent;
@@ -478,7 +495,8 @@ new ResizeObserver(([e]) => document.documentElement.style.setProperty('--hh', e
     bar.classList.toggle('on', box.length > 0 && !root.classList.contains('sh-open'));
     document.getElementById('items').innerHTML = box.map((c, i) => `<li><img src="${c.img}" alt=""><span>${c.k}</span><span class="num" style="flex:none">${eur(PRICE[c.k])}</span><button type="button" data-rm="${i}" aria-label="Tirar ${c.k}">−</button></li>`).join('') || '<li><span style="color:var(--soft)">A caixa está vazia. Escolha os seus cookies na vitrine.</span></li>';
     document.getElementById('sum').textContent = eur(total());
-    document.getElementById('sum-l').textContent = box.length === MAX ? `Caixa de 6 · poupa ${eur(loose() - 19)}` : `${box.length} de ${MAX} cookies`;
+    document.getElementById('sum-l').textContent = box.length === MAX ? (loose() > SIZE[MAX] ? `Caixa de ${MAX} · poupa ${eur(loose() - SIZE[MAX])}` : `Caixa de ${MAX}`) : `${box.length} de ${MAX} cookies`;
+    bar.dataset.size = MAX; document.querySelectorAll('.size-pick [data-size]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.size === MAX));
     document.getElementById('go').disabled = box.length !== MAX;
     document.getElementById('go').firstElementChild.textContent = box.length === MAX ? 'Confirmar encomenda' : `Faltam ${MAX - box.length} cookies`;
   };
@@ -490,11 +508,16 @@ new ResizeObserver(([e]) => document.documentElement.style.setProperty('--hh', e
     return { b, k, el: b.closest('.ck') };
   });
   document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
-    if (box.length >= MAX) return say('A caixa já tem 6 cookies.');
+    if (box.length >= MAX) return say(`A caixa já tem ${MAX} cookies.`);
     box.push({ k: b.dataset.add, img: b.dataset.img }); render();
     const n = document.querySelector('.box-btn'); n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump');
     b.classList.add('ok'); b.textContent = '✓ Na caixa'; setTimeout(() => { b.classList.remove('ok'); b.textContent = 'Juntar à caixa'; }, 1200);
     say(box.length === MAX ? 'Caixa completa' : `${b.dataset.add} na caixa`);
+  }));
+  document.querySelectorAll('[data-size]').forEach(x => x.addEventListener('click', () => {
+    const n = +x.dataset.size; if (n === MAX) return;
+    const cut = box.length - n; MAX = n; if (cut > 0) box.length = n;
+    render(); say(cut > 0 ? `Caixa de ${n}: tirámos ${cut} ${cut > 1 ? 'cookies' : 'cookie'}` : `Caixa de ${n}`);
   }));
   document.getElementById('items').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { box.splice(+b.dataset.rm, 1); render(); } });
 
@@ -524,7 +547,7 @@ new ResizeObserver(([e]) => document.documentElement.style.setProperty('--hh', e
     if (!day) return say('Escolha o dia de levantamento.');
     const bad = ['o-name', 'o-tel'].map(id => document.getElementById(id)).filter(el => !chk(el)); if (bad.length) return bad[0].focus();
     // ponytail: no backend; wire to the ordering system before launch
-    document.getElementById('ok-msg').textContent = `${document.getElementById('o-name').value.trim().split(' ')[0]}, a sua caixa de 6 (${eur(total())}) fica pronta ${day.toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' })}, a partir das 10h. Enviamos uma mensagem quando sair do forno.`;
+    document.getElementById('ok-msg').textContent = `${document.getElementById('o-name').value.trim().split(' ')[0]}, a sua caixa de ${MAX} (${eur(total())}) fica pronta ${day.toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' })}, a partir das 10h. Enviamos uma mensagem quando sair do forno.`;
     f.classList.add('sent');
   });
   document.getElementById('news').addEventListener('submit', e => { e.preventDefault(); const i = e.target.querySelector('input'); if (!i.checkValidity()) return i.focus(); e.target.outerHTML = '<p style="padding:12px 0">Obrigado. Até sexta.</p>'; });
