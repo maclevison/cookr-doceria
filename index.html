@@ -189,14 +189,13 @@ footer ul a:hover{color:#fff}
 /* box bar + sheet */
 .bar{position:fixed;left:50%;bottom:18px;z-index:70;translate:-50% 0;width:min(620px,calc(100% - 24px));background:var(--brown);color:var(--bg);display:flex;align-items:center;gap:18px;padding:12px 12px 12px 22px;box-shadow:0 20px 40px -18px #2e1c0e99;transform:translateY(160%);transition:transform .7s var(--ease)}
 .bar.on{transform:none}
-.bar-in{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px}
-.bar-t{display:flex;align-items:baseline;gap:12px;font-size:14px;white-space:nowrap}
-.bar-t b{font:400 19px var(--serif)}
-.bar-t span{color:#f3ebdfb3;overflow:hidden;text-overflow:ellipsis}
-.slots{display:flex;gap:3px}
-.slot{flex:1;height:3px;background:#f3ebdf33;position:relative;overflow:hidden}
-.slot::after{content:"";position:absolute;inset:0;background:var(--bg);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
-.slot.on::after{transform:none}
+.slots{display:flex;gap:6px;flex:none}
+.slot{width:26px;height:26px;border-radius:50%;border:1px dashed #f3ebdf88;overflow:hidden;flex:none;background:var(--brown)}
+.slot img{width:100%;height:100%;object-fit:cover;animation:drop .5s var(--ease)}
+.bar[data-size="12"]{width:min(780px,calc(100% - 24px))}
+.bar-t{flex:1;min-width:0;font-size:14px;line-height:1.3;white-space:nowrap}
+.bar-t b{display:block;font:400 18px var(--serif)}
+.bar-t span{color:#f3ebdfcc}
 .bar .btn{white-space:nowrap}
 .size-pick{display:flex;justify-content:center;gap:clamp(22px,3vw,44px)}
 .size-pick button{position:relative;border:0;background:none;padding:6px 0 10px;cursor:pointer;color:var(--soft);display:flex;align-items:baseline;gap:8px;transition:color .3s}
@@ -271,6 +270,11 @@ footer ul a:hover{color:#fff}
   .days{grid-template-columns:repeat(3,1fr)}
   .box-btn .lbl,.top-r>.btn{display:none}
   .bar .btn{padding:0 14px;letter-spacing:.12em}
+  .slot{width:18px;height:18px}.slots{gap:3px}
+  .bar[data-size="12"] .slots{gap:0}
+  .bar[data-size="12"] .slot{width:20px;height:20px;margin-left:-10px;box-shadow:0 0 0 2px var(--brown)}
+  .bar[data-size="12"] .slot:first-child{margin-left:0}
+  .bar{gap:12px;padding-left:14px}
   .size-pick{gap:0;justify-content:space-between}.size-pick button{flex-direction:column;align-items:center;gap:0;white-space:nowrap;padding-inline:6px}.size-pick b{font-size:20px}
   .bar-t span{display:none}
   .bar{gap:12px;padding-left:14px}
@@ -434,7 +438,8 @@ footer ul a:hover{color:#fff}
 </footer>
 
 <div class="bar" id="bar" aria-live="polite">
-  <div class="bar-in"><div class="bar-t"><b id="bar-t">1 de 6</b><span id="bar-s">Escolha mais 5</span></div><div class="slots" id="slots"></div></div>
+  <div class="slots" id="slots"></div>
+  <div class="bar-t"><b id="bar-t">1 de 6</b><span id="bar-s">Escolha mais 5</span></div>
   <button class="btn" type="button" data-open-sheet><span>Ver caixa</span></button>
 </div>
 
@@ -487,8 +492,8 @@ new ResizeObserver(([e]) => document.documentElement.style.setProperty('--hh', e
       el.classList.toggle('has', n > 0); c.textContent = n || ''; el.querySelector('.qty span').textContent = `${n} na caixa`;
       el.querySelector('[data-plus]').disabled = box.length >= MAX;
       if (n && had !== String(n)) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); } });
-    document.getElementById('slots').innerHTML = Array.from({ length: MAX }, (_, i) => `<span class="slot${box[i] ? ' on' : ''}"></span>`).join('');
-    document.getElementById('bar-t').textContent = `${box.length} de ${MAX} cookies`;
+    document.getElementById('slots').innerHTML = Array.from({ length: MAX }, (_, i) => `<span class="slot">${box[i] ? `<img src="${box[i].img}" alt="">` : ''}</span>`).join('');
+    document.getElementById('bar-t').textContent = `${box.length} de ${MAX}`;
     document.getElementById('bar-s').textContent = box.length < MAX ? `Escolha mais ${MAX - box.length}` : 'Caixa completa';
     bar.classList.toggle('on', box.length > 0 && !root.classList.contains('sh-open'));
     document.getElementById('items').innerHTML = box.map((c, i) => `<li><img src="${c.img}" alt=""><span>${c.k}</span><span class="num" style="flex:none">${eur(PRICE[c.k])}</span><button type="button" data-rm="${i}" aria-label="Tirar ${c.k}">−</button></li>`).join('') || '<li><span style="color:var(--soft)">A caixa está vazia. Escolha os seus cookies na vitrine.</span></li>';
