@@ -255,7 +255,10 @@ footer ul a:hover{color:#fff}
   .f-grid,.addr,.two{grid-template-columns:1fr}
   .days{grid-template-columns:repeat(3,1fr)}
   .box-btn .lbl,.top-r>.btn{display:none}
-  .slot{width:20px;height:20px}
+  .slot{width:18px;height:18px}.slots{gap:4px}
+  .bar-t span{display:none}
+  .bar-t b,.bar .btn{white-space:nowrap}
+  .bar .btn{padding:0 14px;letter-spacing:.12em}
   .bar{gap:12px;padding-left:14px}
 }
 .drawer{position:fixed;inset:0;z-index:75;background:var(--bg);padding:120px var(--pad) 40px;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .8s var(--ease),visibility 0s .8s}
@@ -284,7 +287,7 @@ footer ul a:hover{color:#fff}
     <a class="brand" href="#" aria-label="Cookr, início"><img src="assets/img/cookr-logo.png" alt="Cookr, doceria de cookies artesanais" width="877" height="486"></a>
     <div class="top-r">
       <button class="box-btn" type="button" data-open-sheet aria-label="Ver a minha caixa"><span class="lbl">A minha caixa</span><span class="n num" id="n">0</span></button>
-      <a class="btn" href="#cookies">Encomendar</a>
+      <a class="btn" href="#cookies"><span>Encomendar</span></a>
     </div>
   </div>
   <nav class="main" aria-label="Principal"><ul>
