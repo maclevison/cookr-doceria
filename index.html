@@ -114,6 +114,18 @@ nav.main a:hover::after,nav.main a.on::after{transform:scaleX(1)}
 .ck p{font-size:15px;color:var(--soft);max-width:30ch;margin:0 auto}
 .ck .pr{margin-top:10px;color:var(--brown);font-size:16px}
 @media (hover:none){.ck .add{transform:none}}
+.ck .qty{position:absolute;left:14px;right:14px;bottom:14px;height:48px;display:flex;align-items:center;background:var(--brown);color:var(--bg);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .4s,transform .6s var(--ease)}
+.ck .qty button{width:48px;height:100%;border:0;background:none;color:inherit;font-size:20px;cursor:pointer;transition:background .3s}
+.ck .qty button:hover{background:#ffffff1f}
+.ck .qty button:disabled{opacity:.35;pointer-events:none}
+.ck .qty span{flex:1;text-align:center;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.ck .cnt{position:absolute;top:14px;right:14px;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:var(--brown);color:var(--bg);display:grid;place-items:center;font:400 16px var(--serif);transform:scale(0);transition:transform .5s var(--ease)}
+.ck.has .cnt{transform:scale(1)}
+.ck.has .cnt.pop{animation:bump .5s var(--ease)}
+.ck.has .qty{opacity:1;transform:none;pointer-events:auto}
+.ck.has .add{visibility:hidden}
+.ck .ph::after{content:"";position:absolute;inset:0;border:2px solid var(--brown);opacity:0;transition:opacity .4s;pointer-events:none}
+.ck.has .ph::after{opacity:1}
 
 /* trio images */
 .trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;align-items:center;max-width:1100px;margin:70px auto 0}
@@ -453,6 +465,10 @@ new ResizeObserver(([e]) => document.documentElement.style.setProperty('--hh', e
   const loose = () => box.reduce((s, c) => s + PRICE[c.k], 0), total = () => box.length === MAX ? 19 : loose();
   const render = () => {
     document.getElementById('n').textContent = box.length;
+    cards?.forEach(({ k, el }) => { const n = box.filter(c => c.k === k).length, c = el.querySelector('.cnt'), had = c.textContent;
+      el.classList.toggle('has', n > 0); c.textContent = n || ''; el.querySelector('.qty span').textContent = `${n} na caixa`;
+      el.querySelector('[data-plus]').disabled = box.length >= MAX;
+      if (n && had !== String(n)) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); } });
     document.getElementById('slots').innerHTML = Array.from({ length: MAX }, (_, i) => `<span class="slot">${box[i] ? `<img src="${box[i].img}" alt="">` : ''}</span>`).join('');
     document.getElementById('bar-t').textContent = `${box.length} de ${MAX}`;
     document.getElementById('bar-s').textContent = box.length < MAX ? `Escolha mais ${MAX - box.length}` : 'Caixa completa';
@@ -463,6 +479,13 @@ new ResizeObserver(([e]) => document.documentElement.style.setProperty('--hh', e
     document.getElementById('go').disabled = box.length !== MAX;
     document.getElementById('go').firstElementChild.textContent = box.length === MAX ? 'Confirmar encomenda' : `Faltam ${MAX - box.length} cookies`;
   };
+  const cards = [...document.querySelectorAll('[data-add]')].map(b => {
+    const ph = b.parentElement, k = b.dataset.add;
+    ph.insertAdjacentHTML('beforeend', `<span class="cnt num" aria-hidden="true"></span><div class="qty"><button type="button" data-minus aria-label="Tirar um ${k}">−</button><span class="num" aria-live="polite"></span><button type="button" data-plus aria-label="Juntar mais um ${k}">+</button></div>`);
+    ph.querySelector('[data-minus]').onclick = () => { box.splice(box.map(c => c.k).lastIndexOf(k), 1); render(); };
+    ph.querySelector('[data-plus]').onclick = () => b.click();
+    return { b, k, el: b.closest('.ck') };
+  });
   document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
     if (box.length >= MAX) return say('A caixa já tem 6 cookies.');
     box.push({ k: b.dataset.add, img: b.dataset.img }); render();
