@@ -205,6 +205,7 @@ footer ul a:hover{color:#fff}
 .size-pick button:hover{color:var(--brown)}
 .size-pick button[aria-pressed=true]{color:var(--brown)}
 .size-pick button[aria-pressed=true]::after{transform:none}
+.sheet .size-pick button{flex-direction:column;align-items:center;gap:0;white-space:nowrap}
 .sheet .size-pick{justify-content:space-between;border-bottom:1px solid var(--line)}
 @keyframes drop{from{transform:scale(0)}}
 .bar .btn{background:var(--bg);color:var(--brown);border-color:var(--bg);height:44px;padding:0 18px}
@@ -444,7 +445,7 @@ footer ul a:hover{color:#fff}
 </div>
 
 <div class="sh-bg" data-close></div>
-<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-h" aria-hidden="true">
+<aside class="sheet" id="sheet" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="sh-h" aria-hidden="true">
   <div class="sh-top"><span class="lab">Encomenda</span><button class="x" type="button" data-close aria-label="Fechar">✕</button></div>
   <form id="order" novalidate>
     <div class="body">
@@ -496,7 +497,7 @@ new ResizeObserver(([e]) => document.documentElement.style.setProperty('--hh', e
     document.getElementById('bar-t').textContent = `${box.length} de ${MAX}`;
     document.getElementById('bar-s').textContent = box.length < MAX ? `Escolha mais ${MAX - box.length}` : 'Caixa completa';
     bar.classList.toggle('on', box.length > 0 && !root.classList.contains('sh-open'));
-    document.getElementById('items').innerHTML = box.map((c, i) => `<li><img src="${c.img}" alt=""><span>${c.k}</span><span class="num" style="flex:none">${eur(PRICE[c.k])}</span><button type="button" data-rm="${i}" aria-label="Tirar ${c.k}">−</button></li>`).join('') || '<li><span style="color:var(--soft)">A caixa está vazia. Escolha os seus cookies na vitrine.</span></li>';
+    document.getElementById('items').innerHTML = [...new Map(box.map(c => [c.k, c])).values()].map(c => { const n = box.filter(x => x.k === c.k).length; return `<li><img src="${c.img}" alt=""><span>${c.k}${n > 1 ? ` <small class="num" style="color:var(--soft)">× ${n}</small>` : ''}</span><span class="num" style="flex:none">${eur(PRICE[c.k] * n)}</span><button type="button" data-rm="${c.k}" aria-label="Tirar um ${c.k}">−</button></li>`; }).join('') || '<li><span style="color:var(--soft)">A caixa está vazia. Escolha os seus cookies na vitrine.</span></li>';
     document.getElementById('sum').textContent = eur(total());
     document.getElementById('sum-l').textContent = box.length === MAX ? (loose() > SIZE[MAX] ? `Caixa de ${MAX} · poupa ${eur(loose() - SIZE[MAX])}` : `Caixa de ${MAX}`) : `${box.length} de ${MAX} cookies`;
     bar.dataset.size = MAX; document.querySelectorAll('.size-pick [data-size]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.size === MAX));
@@ -522,7 +523,7 @@ new ResizeObserver(([e]) => document.documentElement.style.setProperty('--hh', e
     const cut = box.length - n; MAX = n; if (cut > 0) box.length = n;
     render(); say(cut > 0 ? `Caixa de ${n}: tirámos ${cut} ${cut > 1 ? 'cookies' : 'cookie'}` : `Caixa de ${n}`);
   }));
-  document.getElementById('items').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { box.splice(+b.dataset.rm, 1); render(); } });
+  document.getElementById('items').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { box.splice(box.map(c => c.k).lastIndexOf(b.dataset.rm), 1); render(); } });
 
   const days = document.getElementById('days'), wd = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
   for (let i = 1, c = 0; c < 6; i++) {
